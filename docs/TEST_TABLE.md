@@ -1,7 +1,8 @@
 # Test table
 
-Automated tests: `npm test` (18 API tests, node:test, real MongoDB). Browser tests: scripted headless Firefox run (19 checks) through the real UI.
-"Actual result" below is what was observed when the tests were run; all passed.
+Automated tests: `npm test` (18 API tests, node:test, real MongoDB, separate `pawsonhold_test` database).
+Last run by Aneeqa Zahid on 22 Dec 2026: 18 passing, 0 failing, 0 skipped (about 15 seconds).
+Browser checks B1-B7 were first run with a scripted headless browser during development. The author also re-checked login, sign-up and chat by hand on the running site.
 
 | ID | Requirement | Test steps | Expected result | Actual result | Pass |
 |---|---|---|---|---|---|
