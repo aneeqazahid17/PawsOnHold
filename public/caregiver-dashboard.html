@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caregiver dashboard | PawsOnHold</title>
+  <meta name="description" content="Pets matching your availability">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-role="caregiver">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/">paws on hold</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="/">home</a></li>
+          <li><a href="/#how-it-works">how it works</a></li>
+          <li><a href="/about.html#faq">FAQ</a></li>
+          <li data-guest><a href="/login.html">login</a></li>
+          <li data-guest><a class="btn" href="/register.html">register</a></li>
+          <li data-user hidden><a id="nav-dashboard" href="/login.html">dashboard</a></li>
+          <li data-user hidden><a href="/matches.html">my matches</a></li>
+          <li data-user hidden><a class="avatar" id="nav-avatar" href="/profile.html" aria-label="My profile">A</a></li>
+          <li data-user hidden><button class="link-btn" id="logout" type="button">log out</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <h1>Pets matching your availability</h1>
+    <div class="summary-bar" id="summary" aria-label="Your match criteria"></div>
+    <ul class="card-grid" id="cards" aria-label="Pets matching your availability"></ul>
+    <div class="dash-actions">
+      <button class="btn" id="confirm" type="button">Confirm selection</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>PawsOnHold - Campus Pet Care</p>
+      <nav aria-label="Footer"><ul>
+        <li><a href="/about.html">about</a></li>
+        <li><a href="/about.html#faq">FAQ</a></li>
+        <li><a href="/about.html#contact">contact</a></li>
+      </ul></nav>
+    </div>
+  </footer>
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join PawsOnHold | PawsOnHold</title>
+  <meta name="description" content="Register as a pet owner or as a caregiver.">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-public>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/">paws on hold</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="/">home</a></li>
+          <li><a href="/#how-it-works">how it works</a></li>
+          <li><a href="/about.html#faq">FAQ</a></li>
+          <li data-guest><a href="/login.html">login</a></li>
+          <li data-guest><a class="btn" href="/register.html">register</a></li>
+          <li data-user hidden><a id="nav-dashboard" href="/login.html">dashboard</a></li>
+          <li data-user hidden><a href="/matches.html">my matches</a></li>
+          <li data-user hidden><a class="avatar" id="nav-avatar" href="/profile.html" aria-label="My profile">A</a></li>
+          <li data-user hidden><button class="link-btn" id="logout" type="button">log out</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <h1 class="center-title">Join PawsOnHold</h1>
+    <div class="role-grid">
+      <section class="role-card owner" aria-labelledby="owner-h">
+        <div class="role-icon"><img src="/img/paw.svg" alt="" width="48" height="48"></div>
+        <h2 id="owner-h">I’m a pet owner</h2>
+        <p>Post your pet’s details and find a trusted caregiver</p>
+        <a class="btn" href="/owner-signup.html">register as owner</a>
+      </section>
+      <section class="role-card caregiver" aria-labelledby="cg-h">
+        <div class="role-icon"><img src="/img/heart.svg" alt="" width="48" height="48"></div>
+        <h2 id="cg-h">I’m a caregiver</h2>
+        <p>Offer to look after pets from your campus community</p>
+        <a class="btn" href="/caregiver-signup.html">register as caregiver</a>
+      </section>
+    </div>
+    <p class="center-note">Already have an account? <a href="/login.html">Login</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>PawsOnHold - Campus Pet Care</p>
+      <nav aria-label="Footer"><ul>
+        <li><a href="/about.html">about</a></li>
+        <li><a href="/about.html#faq">FAQ</a></li>
+        <li><a href="/about.html#contact">contact</a></li>
+      </ul></nav>
+    </div>
+  </footer>
+  <script src="/js/common.js"></script>
+
+</body>
+</html>
