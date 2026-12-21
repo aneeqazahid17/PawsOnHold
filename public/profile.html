@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My profile | PawsOnHold</title>
+  <meta name="description" content="View and edit your PawsOnHold profile.">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/">paws on hold</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="/">home</a></li>
+          <li><a href="/#how-it-works">how it works</a></li>
+          <li><a href="/about.html#faq">FAQ</a></li>
+          <li data-guest><a href="/login.html">login</a></li>
+          <li data-guest><a class="btn" href="/register.html">register</a></li>
+          <li data-user hidden><a id="nav-dashboard" href="/login.html">dashboard</a></li>
+          <li data-user hidden><a href="/matches.html">my matches</a></li>
+          <li data-user hidden><a class="avatar" id="nav-avatar" href="/profile.html" aria-label="My profile">A</a></li>
+          <li data-user hidden><button class="link-btn" id="logout" type="button">log out</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="profile-wrap">
+      <h1>My profile</h1>
+      <p>Email: <strong id="email-shown"></strong> <span class="hint">(cannot be changed)</span></p>
+      <form id="profile-form" data-endpoint="/api/profile" data-method="PUT" novalidate enctype="multipart/form-data">
+        <div class="alert error" hidden></div>
+        <div class="field">
+            <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input id="fullName" name="fullName" type="text" required autocomplete="name" maxlength="80" aria-describedby="err-fullName">
+            <p class="field-error" id="err-fullName"></p>
+          </div>
+        <div class="field">
+            <label for="phone">Contact number <span class="req" aria-hidden="true">*</span></label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" maxlength="20" aria-describedby="err-phone">
+            <p class="field-error" id="err-phone"></p>
+          </div>
+        <div data-role-only="owner" hidden>
+          <h2>About your pet</h2>
+          <div class="field"><label class="upload"><span>change pet photo</span><small>JPG, PNG or WebP, up to 2 MB (leave empty to keep the current one)</small>
+            <input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label></div>
+          <div class="field">
+            <label for="petName">Pet name <span class="req" aria-hidden="true">*</span></label>
+            <input id="petName" name="petName" type="text" required maxlength="40" aria-describedby="err-petName">
+            <p class="field-error" id="err-petName"></p>
+          </div>
+          <div class="field">
+            <label for="petType">Pet type <span class="req" aria-hidden="true">*</span></label>
+            <select id="petType" name="petType" required aria-describedby="err-petType"><option value="">Choose...</option><option value="dog">Dog</option><option value="cat">Cat</option><option value="rabbit">Rabbit</option><option value="turtle">Turtle</option><option value="parrot">Parrot</option></select>
+            <p class="field-error" id="err-petType"></p>
+          </div>
+          <div class="field">
+            <label for="petAge">Age (years) <span class="req" aria-hidden="true">*</span></label>
+            <input id="petAge" name="petAge" type="number" required min="0" max="60" step="0.5" aria-describedby="err-petAge">
+            <p class="field-error" id="err-petAge"></p>
+          </div>
+          <div class="field"><span class="label" id="lbl-dateFrom">Dates care is needed <span class="req" aria-hidden="true">*</span></span>
+            <div class="date-row" role="group" aria-labelledby="lbl-dateFrom">
+              <div><label class="visually-hidden" for="dateFrom">From</label><input id="dateFrom" name="dateFrom" type="date" required aria-describedby="err-dateFrom"><p class="hint">From</p><p class="field-error" id="err-dateFrom"></p></div>
+              <div><label class="visually-hidden" for="dateTo">To</label><input id="dateTo" name="dateTo" type="date" required aria-describedby="err-dateTo"><p class="hint">To</p><p class="field-error" id="err-dateTo"></p></div>
+            </div></div>
+          <div class="field">
+            <label for="diet">Diet <span class="hint">(optional)</span></label>
+            <textarea id="diet" name="diet" maxlength="300" aria-describedby="err-diet"></textarea>
+            <p class="field-error" id="err-diet"></p>
+          </div>
+          <div class="field">
+            <label for="medicalNotes">Medical notes <span class="hint">(optional)</span></label>
+            <textarea id="medicalNotes" name="medicalNotes" maxlength="500" aria-describedby="err-medicalNotes"></textarea>
+            <p class="field-error" id="err-medicalNotes"></p>
+          </div>
+          <div class="field">
+            <label for="behaviourNotes">Behaviour notes <span class="hint">(optional)</span></label>
+            <textarea id="behaviourNotes" name="behaviourNotes" maxlength="500" aria-describedby="err-behaviourNotes"></textarea>
+            <p class="field-error" id="err-behaviourNotes"></p>
+          </div>
+        </div>
+        <div data-role-only="caregiver" hidden>
+          <h2>Your availability</h2>
+          <div class="field"><label class="upload"><span>change profile photo</span><small>JPG, PNG or WebP, up to 2 MB (leave empty to keep the current one)</small>
+            <input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label></div>
+          <div class="field"><span class="label" id="lbl-availFrom">Availability dates <span class="req" aria-hidden="true">*</span></span>
+            <div class="date-row" role="group" aria-labelledby="lbl-availFrom">
+              <div><label class="visually-hidden" for="availFrom">From</label><input id="availFrom" name="availFrom" type="date" required aria-describedby="err-availFrom"><p class="hint">From</p><p class="field-error" id="err-availFrom"></p></div>
+              <div><label class="visually-hidden" for="availTo">To</label><input id="availTo" name="availTo" type="date" required aria-describedby="err-availTo"><p class="hint">To</p><p class="field-error" id="err-availTo"></p></div>
+            </div></div>
+          <div class="field">
+            <label for="homeType">Type of home <span class="req" aria-hidden="true">*</span></label>
+            <select id="homeType" name="homeType" required aria-describedby="err-homeType"><option value="">Choose...</option><option value="hostel room">Hostel room</option><option value="apartment">Apartment</option><option value="house with yard">House with yard</option><option value="other">Other</option></select>
+            <p class="field-error" id="err-homeType"></p>
+          </div>
+          <div class="field">
+            <label for="experienceYears">Experience with pets (years) <span class="req" aria-hidden="true">*</span></label>
+            <input id="experienceYears" name="experienceYears" type="number" required min="0" max="60" step="1" aria-describedby="err-experienceYears">
+            <p class="field-error" id="err-experienceYears"></p>
+          </div>
+          <fieldset class="checks" aria-describedby="err-preferredPetTypes"><legend>preferred pet types <span aria-hidden="true">*</span></legend><label><input type="checkbox" name="preferredPetTypes" value="dog"> Dog</label><label><input type="checkbox" name="preferredPetTypes" value="cat"> Cat</label><label><input type="checkbox" name="preferredPetTypes" value="rabbit"> Rabbit</label><label><input type="checkbox" name="preferredPetTypes" value="turtle"> Turtle</label><label><input type="checkbox" name="preferredPetTypes" value="parrot"> Parrot</label></fieldset>
+          <p class="field-error" id="err-preferredPetTypes"></p>
+        </div>
+        <div class="form-actions"><button class="btn btn-block" type="submit">Save changes</button></div>
+      </form>
+      <section class="danger-zone" aria-labelledby="del-h">
+        <h2 id="del-h">Delete my account</h2>
+        <p>This permanently removes your profile, selections, matches and messages.</p>
+        <form id="delete-form" novalidate>
+          <div class="field"><label for="del-password">Confirm with your password</label><input id="del-password" name="password" type="password" autocomplete="current-password" required></div>
+          <p class="field-error" id="delete-msg" role="alert"></p>
+          <button class="btn btn-danger" type="submit">Delete my account</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>PawsOnHold - Campus Pet Care</p>
+      <nav aria-label="Footer"><ul>
+        <li><a href="/about.html">about</a></li>
+        <li><a href="/about.html#faq">FAQ</a></li>
+        <li><a href="/about.html#contact">contact</a></li>
+      </ul></nav>
+    </div>
+  </footer>
+  <script src="/js/common.js"></script>
+  <script src="/js/forms.js"></script>
+  <script src="/js/profile.js"></script>
+
+</body>
+</html>

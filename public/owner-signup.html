@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner sign up | PawsOnHold</title>
+  <meta name="description" content="Create a pet owner account and add your pet’s details.">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/">paws on hold</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="/">home</a></li>
+          <li><a href="/#how-it-works">how it works</a></li>
+          <li><a href="/about.html#faq">FAQ</a></li>
+          <li data-guest><a href="/login.html">login</a></li>
+          <li data-guest><a class="btn" href="/register.html">register</a></li>
+          <li data-user hidden><a id="nav-dashboard" href="/login.html">dashboard</a></li>
+          <li data-user hidden><a href="/matches.html">my matches</a></li>
+          <li data-user hidden><a class="avatar" id="nav-avatar" href="/profile.html" aria-label="My profile">A</a></li>
+          <li data-user hidden><button class="link-btn" id="logout" type="button">log out</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <h1 class="page-title">Owner Sign Up</h1>
+    <form id="owner-form" data-endpoint="/api/auth/register/owner" data-redirect novalidate enctype="multipart/form-data">
+      <div class="alert error" hidden></div>
+      <div class="form-grid">
+        <section class="form-col" aria-labelledby="about-you">
+          <h2 id="about-you">About you</h2>
+          <div class="field">
+            <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input id="fullName" name="fullName" type="text" required autocomplete="name" maxlength="80" aria-describedby="err-fullName">
+            <p class="field-error" id="err-fullName"></p>
+          </div><div class="field">
+            <label for="email">University email <span class="req" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" required autocomplete="email" maxlength="120" aria-describedby="err-email hint-email">
+            <p class="hint" id="hint-email">Use your university email address.</p><p class="field-error" id="err-email"></p>
+          </div><div class="field">
+            <label for="phone">Contact number <span class="req" aria-hidden="true">*</span></label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" maxlength="20" aria-describedby="err-phone hint-phone">
+            <p class="hint" id="hint-phone">Only shared after a match.</p><p class="field-error" id="err-phone"></p>
+          </div><div class="field">
+            <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
+            <input id="password" name="password" type="password" required autocomplete="new-password" minlength="8" maxlength="72" aria-describedby="err-password hint-password">
+            <p class="hint" id="hint-password">At least 8 characters, with a letter and a number.</p><p class="field-error" id="err-password"></p>
+          </div><div class="field">
+            <label for="confirmPassword">Confirm password <span class="req" aria-hidden="true">*</span></label>
+            <input id="confirmPassword" name="confirmPassword" type="password" required autocomplete="new-password" minlength="8" maxlength="72" aria-describedby="err-confirmPassword">
+            <p class="field-error" id="err-confirmPassword"></p>
+          </div>
+        </section>
+        <section class="form-col" aria-labelledby="about-pet">
+          <h2 id="about-pet">About Pet</h2>
+          <div class="field"><label class="upload"><span>upload pet photo</span><small>JPG, PNG or WebP, up to 2 MB (optional)</small>
+            <input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label></div>
+          <div class="field">
+            <label for="petName">Pet name <span class="req" aria-hidden="true">*</span></label>
+            <input id="petName" name="petName" type="text" required maxlength="40" aria-describedby="err-petName">
+            <p class="field-error" id="err-petName"></p>
+          </div>
+          <div class="field">
+            <label for="petType">Pet type <span class="req" aria-hidden="true">*</span></label>
+            <select id="petType" name="petType" required aria-describedby="err-petType"><option value="">Choose...</option><option value="dog">Dog</option><option value="cat">Cat</option><option value="rabbit">Rabbit</option><option value="turtle">Turtle</option><option value="parrot">Parrot</option></select>
+            <p class="field-error" id="err-petType"></p>
+          </div>
+          <div class="field">
+            <label for="petAge">Age (years) <span class="req" aria-hidden="true">*</span></label>
+            <input id="petAge" name="petAge" type="number" required min="0" max="60" step="0.5" inputmode="decimal" aria-describedby="err-petAge">
+            <p class="field-error" id="err-petAge"></p>
+          </div>
+          <div class="field"><span class="label" id="lbl-dateFrom">Dates care is needed <span class="req" aria-hidden="true">*</span></span>
+            <div class="date-row" role="group" aria-labelledby="lbl-dateFrom">
+              <div><label class="visually-hidden" for="dateFrom">From</label><input id="dateFrom" name="dateFrom" type="date" required aria-describedby="err-dateFrom"><p class="hint">From</p><p class="field-error" id="err-dateFrom"></p></div>
+              <div><label class="visually-hidden" for="dateTo">To</label><input id="dateTo" name="dateTo" type="date" required aria-describedby="err-dateTo"><p class="hint">To</p><p class="field-error" id="err-dateTo"></p></div>
+            </div></div>
+          <div class="field">
+            <label for="diet">Diet <span class="hint">(optional)</span></label>
+            <textarea id="diet" name="diet" maxlength="300" aria-describedby="err-diet"></textarea>
+            <p class="field-error" id="err-diet"></p>
+          </div>
+          <div class="field">
+            <label for="medicalNotes">Medical notes <span class="hint">(optional)</span></label>
+            <textarea id="medicalNotes" name="medicalNotes" maxlength="500" aria-describedby="err-medicalNotes"></textarea>
+            <p class="field-error" id="err-medicalNotes"></p>
+          </div>
+          <div class="field">
+            <label for="behaviourNotes">Behaviour notes <span class="hint">(optional)</span></label>
+            <textarea id="behaviourNotes" name="behaviourNotes" maxlength="500" aria-describedby="err-behaviourNotes"></textarea>
+            <p class="field-error" id="err-behaviourNotes"></p>
+          </div>
+        </section>
+      </div>
+      <div class="form-actions"><button class="btn btn-block" type="submit">submit</button><a class="back-link" href="/register.html">back</a></div>
+    </form>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>PawsOnHold - Campus Pet Care</p>
+      <nav aria-label="Footer"><ul>
+        <li><a href="/about.html">about</a></li>
+        <li><a href="/about.html#faq">FAQ</a></li>
+        <li><a href="/about.html#contact">contact</a></li>
+      </ul></nav>
+    </div>
+  </footer>
+  <script src="/js/common.js"></script>
+  <script src="/js/forms.js"></script>
+
+</body>
+</html>
