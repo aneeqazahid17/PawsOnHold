@@ -6,7 +6,7 @@ const config = require('../config');
 const EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
 
 const storage = multer.diskStorage({
-  destination: path.join(__dirname, '..', '..', 'uploads'),
+  destination: config.uploadDir,
   // Random file name + extension chosen by us (never the user's file name) so nothing can be overwritten or executed.
   filename: (req, file, cb) => cb(null, crypto.randomBytes(16).toString('hex') + EXT[file.mimetype]),
 });

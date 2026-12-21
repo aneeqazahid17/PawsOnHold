@@ -6,6 +6,7 @@ const User = require('../models/User');
 const Pet = require('../models/Pet');
 const Match = require('../models/Match');
 const Message = require('../models/Message');
+const config = require('../config');
 const upload = require('../middleware/upload');
 const v = require('../utils/validate');
 const { requireAuth, clearLoginCookie } = require('../middleware/auth');
@@ -15,7 +16,7 @@ router.use(requireAuth);
 
 const removeFile = (p) => {
   if (!p || !p.startsWith('/uploads/')) return;
-  fs.unlink(path.join(__dirname, '..', '..', p), () => {});
+  fs.unlink(path.join(config.uploadDir, path.basename(p)), () => {});
 };
 
 // GET /api/profile (READ)

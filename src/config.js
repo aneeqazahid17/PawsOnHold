@@ -1,6 +1,9 @@
 // Central place for configuration. Everything secret comes from environment variables (.env).
 require('dotenv').config();
 
+const path = require('path');
+const os = require('os');
+
 const config = {
   port: process.env.PORT || 3000,
   env: process.env.NODE_ENV || 'development',
@@ -11,6 +14,8 @@ const config = {
     .map((d) => d.trim().toLowerCase())
     .filter(Boolean),
   maxUploadBytes: 2 * 1024 * 1024, // 2 MB
+  // Serverless hosts (Vercel) have a read-only disk except the temp folder, so photos go there (temporary storage).
+  uploadDir: process.env.VERCEL ? os.tmpdir() : path.join(__dirname, '..', 'uploads'),
 };
 
 // Fail fast: the app must never run with a missing or weak signing secret.
