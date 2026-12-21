@@ -51,7 +51,7 @@ app.use('/api/matches', require('./routes/matches'));
 app.use('/api/profile', require('./routes/profile'));
 app.use('/api', notFoundApi);
 
-app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads'), { maxAge: '1d' }));
+app.use('/uploads', express.static(config.uploadDir, { maxAge: '1d' }));
 app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 
 app.use((req, res) => res.status(404).sendFile(path.join(__dirname, '..', 'public', '404.html')));
