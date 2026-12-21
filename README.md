@@ -58,6 +58,16 @@ npm test      # 18 automated API tests, uses a separate database "pawsonhold_tes
 
 Note: free hosts have an ephemeral disk, so uploaded photos can disappear after a restart. For a permanent deployment store photos in object storage (future work).
 
+## Public demo link (no hosting account needed)
+
+While the site runs locally (`npm start`), a free Cloudflare quick tunnel gives it a temporary public `https://` address that works on any phone or laptop:
+
+    cloudflared tunnel --url http://localhost:3000
+
+Open the `https://...trycloudflare.com` address it prints. The link works only while `npm start` and the tunnel are running, and changes each time the tunnel is restarted.
+
+Repository: https://github.com/aneeqazahid17/PawsOnHold
+
 ## Project structure
 
 ```
